@@ -5,7 +5,7 @@
 ###### A: No, ntopng is able to directly and properly feed data to Elasticsearch Bulk API
 ```
 Example:
-ntopng -i eth0 -F 'es;ntopng;ntopng-%Y.%m.%d;http://elasticsearch:9200/_bulk;'
+ntopng -F 'es;ntopng;ntopng-%Y.%m.%d;http://elasticsearch:9200/_bulk;'
 ```
 ```
 Format:
