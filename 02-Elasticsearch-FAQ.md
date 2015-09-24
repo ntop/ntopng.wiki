@@ -3,7 +3,7 @@
 --------
 
 ##### Q: IP Location coordinates are not recognized as "geo_point"
-###### A: Create a Template for the ntopng indexes to correctly map the fields
+###### A: Create a Template with the correct mapping for ntopng location fields, ie:
 ```
 curl -XPUT localhost:9200/_template/ntopng_template -d '
 {
