@@ -1,3 +1,7 @@
+<p align="center">
+<img src="http://www.ntop.org/wp-content/uploads/2015/05/ntop.png" alt="NTOP">
+</p>
+
 # How to report a bug on ntop apps?
 
 Unfortunately it can happen that our apps have a bug that leads them to crash. This note explains how to generate crash information that can be used to reproduce and resolve the issue. Whenever you have a bug to report, we kindly ask you to file one request on our bug tracking system. Please open one bug per issue and do not collapse many issues into a single request as this will make support more complicated. Do not forget to report on the bug request, how you have started the application (complete command line options) and if the bug is easy to reproduce, how to do that.
