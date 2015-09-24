@@ -40,3 +40,7 @@ curl -XPUT localhost:9200/_template/ntopng_template -d '
 ref: https://www.elastic.co/guide/en/elasticsearch/reference/current/mapping.html
 
 --------
+##### Q: How often will ntopng push data to Elasticsearch?
+###### A: Once started, ntopng will push ES flows that are expired or periodically send (every 5 mins) partial flows for long lasting flows.
+
+--------
