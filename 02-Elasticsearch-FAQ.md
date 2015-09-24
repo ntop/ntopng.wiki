@@ -1,7 +1,22 @@
 ## NTOPNG - Elasticsearch - Kibana FAQ
 
 --------
+##### Q: Do I need Logstash to insert ntopng data in Elasticsearch?
+###### A: No, ntopng is able to directly and properly feed data to Elasticsearch Bulk API
+```
+Example:
+ntopng -i eth0 -F 'es;ntopng;ntopng-%Y.%m.%d;http://elasticsearch:9200/_bulk;'
+```
+```
+Format:
+         es;<idx type>;<idx name>;<es URL>;<es pwd>
+Usage:
+         es;flows;ntopng-%Y.%m.%d;http://localhost:9200/_bulk;
+         Note: the <idx name> accepts the strftime() format.
+```
 
+
+--------
 ##### Q: IP Location coordinates are not recognized as "geo_point"
 ###### A: Create a Template with the correct mapping for ntopng location fields, ie:
 ```
