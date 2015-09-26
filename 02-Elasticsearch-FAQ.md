@@ -50,3 +50,36 @@ ref: https://www.elastic.co/guide/en/elasticsearch/reference/current/mapping.htm
 ###### A: Once started, ntopng will push ES flows that are expired or periodically send (every 5 mins) partial flows for long lasting flows.
 
 --------
+##### Q: How can I have ES recognize data types from ntopng?
+###### A: Create a Template with the correct mapping for ntopng location fields, ie:
+```
+curl -XPUT localhost:9200/_template/ntopng_template -d '
+{
+    "template" : "ntopng-*",
+    "mappings" : {
+        "ntopng" : {
+                "dynamic_templates": [
+		        { "ntopng_geopoint": { 
+		            "match": "*_IP_LOCATION",
+		            "mapping": {
+		              "type": "geo_point"
+		            }
+		        }},
+		        { "ntopng_ip": { 
+		            "match": "IPV4_*",
+		            "mapping": {
+		              "type": "ip"
+		            }
+		        }},
+                        { "ntopng_bytes": { 
+		            "match": "*_BYTES",
+                            "match_mapping_type" : "byte",
+                            "mapping" : { "type" : "byte", "doc_values" : true }
+		        }}
+     		 ]
+        }
+    }
+}
+'
+```
+---------
