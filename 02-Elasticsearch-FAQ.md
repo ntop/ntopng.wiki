@@ -33,8 +33,7 @@ curl -XPUT localhost:9200/_template/ntopng_template -d '
                 { "ntopng_geopoint": { 
                     "match": "*_IP_LOCATION",
                     "mapping": {
-                      "type": "geo_point",
-                      "geohash": false
+                      "type": "geo_point"
                     }
                 }}
              ]
