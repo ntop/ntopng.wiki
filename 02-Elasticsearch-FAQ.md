@@ -26,13 +26,20 @@ Usage:
 ```
 curl -XPUT localhost:9200/_template/ntopng_template -d '
 {
-  "template" : "ntopng-*",
-  "mappings" : {
-    "ntopng" : {
-      "DST_IP_LOCATION" : { "type" : "geo_point" },
-      "SRC_IP_LOCATION" : { "type" : "geo_point" }
+    "template" : "ntopng-*",
+    "mappings" : {
+        "ntopng" : {
+                "dynamic_templates": [
+                { "ntopng_geopoint": { 
+                    "match": "*_IP_LOCATION",
+                    "mapping": {
+                      "type": "geo_point",
+                      "geohash": false
+                    }
+                }}
+             ]
+        }
     }
-  }
 }
 '
 ```
