@@ -73,8 +73,7 @@ curl -XPUT localhost:9200/_template/ntopng_template -d '
 		        }},
                         { "ntopng_bytes": { 
 		            "match": "*_BYTES",
-                            "match_mapping_type" : "byte",
-                            "mapping" : { "type" : "byte", "doc_values" : true }
+                            "mapping" : { "type" : "byte" }
 		        }}
      		 ]
         }
