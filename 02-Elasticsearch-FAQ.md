@@ -19,6 +19,9 @@ Usage:
          Note: the <idx name> accepts the strftime() format.
 ```
 
+--------
+##### Q: How often will ntopng push data to Elasticsearch?
+###### A: Once started, ntopng will push ES flows that are expired or periodically send (every 5 mins) partial flows for long lasting flows.
 
 --------
 ##### Q: IP Location coordinates are not recognized as "geo_point"
@@ -45,12 +48,9 @@ curl -XPUT localhost:9200/_template/ntopng_template -d '
 
 ref: https://www.elastic.co/guide/en/elasticsearch/reference/current/mapping.html
 
---------
-##### Q: How often will ntopng push data to Elasticsearch?
-###### A: Once started, ntopng will push ES flows that are expired or periodically send (every 5 mins) partial flows for long lasting flows.
 
 --------
-##### Q: How can I have ES recognize data types from ntopng?
+##### Q: How can I have ES recognize correct data types from ntopng?
 ###### A: Create a Template with the correct mapping for ntopng location fields, ie:
 ```
 curl -XPUT localhost:9200/_template/ntopng_template -d '
