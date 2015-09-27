@@ -13,7 +13,7 @@ ntopng -F 'es;ntopng;ntopng-%Y.%m.%d;http://elasticsearch:9200/_bulk;'
 ```
 ```
 Format:
-         es;<idx type>;<idx name>;<es URL>;<es pwd>
+         es;<idx type>;<idx name>;<es URL>;<http:auth>
 Usage:
          es;flows;ntopng-%Y.%m.%d;http://localhost:9200/_bulk;
          Note: the <idx name> accepts the strftime() format.
