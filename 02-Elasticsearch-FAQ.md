@@ -15,7 +15,7 @@ ntopng -F 'es;ntopng;ntopng-%Y.%m.%d;http://elasticsearch:9200/_bulk;'
 Format:
          es;<idx type>;<idx name>;<es URL>;<http:auth>
 Usage:
-         es;flows;ntopng-%Y.%m.%d;http://localhost:9200/_bulk;
+         es;ntopng;ntopng-%Y.%m.%d;http://localhost:9200/_bulk;
          Note: the <idx name> accepts the strftime() format.
 ```
 
@@ -30,32 +30,49 @@ Usage:
 ntopng -F 'es;ntopng;ntopng-%Y.%m.%d;https://elasticsearch:80/_bulk;http_user:password;'
 ```
 --------
-##### Q: IP Location coordinates are not recognized as "geo_point"
-###### A: Create a Template with the correct mapping for ntopng location fields, ie:
-```
-curl -XPUT localhost:9200/_template/ntopng_template -d '
+##### Q: How will ntopng data be indexed?
+###### A: ntopng will create indexes and types based on its configuration and send full flows to ES:
+<pre>
+Example:
+         es;<b>ntopng</b>;<b>ntopng-%Y.%m.%d</b>;http://localhost:9200/_bulk;
+</pre>
+
+<pre>
 {
-    "template" : "ntopng-*",
-    "mappings" : {
-        "ntopng" : {
-                "dynamic_templates": [
-                { "ntopng_geopoint": { 
-                    "match": "*_IP_LOCATION",
-                    "mapping": {
-                      "type": "geo_point"
-                    }
-                }}
-             ]
-        }
-    }
+  <b>"_index": "ntopng-2015.09.26",</b>
+  <b>"_type": "ntopng",</b>
+  "_id": "ykXCN6sqQCueiyEH-mSv-w",
+  "_score": 1,
+  "_source": {
+    "IPV4_SRC_ADDR": "127.0.0.1",
+    "L4_SRC_PORT": 60091,
+    "IPV4_DST_ADDR": "127.0.0.1",
+    "L4_DST_PORT": 3000,
+    "PROTOCOL": 6,
+    "L7_PROTO": 7,
+    "L7_PROTO_NAME": "HTTP",
+    "TCP_FLAGS": 27,
+    "IN_PKTS": 5,
+    "IN_BYTES": 908,
+    "OUT_PKTS": 5,
+    "OUT_BYTES": 415,
+    "FIRST_SWITCHED": 1443299288,
+    "LAST_SWITCHED": 1443299288,
+    "CLIENT_NW_LATENCY_MS": 0.003,
+    "SERVER_NW_LATENCY_MS": 0.002,
+    "HTTP_HOST": "localhost",
+    "HTTP_URL": "\/js\/jquery.js",
+    "HTTP_METHOD": "GET",
+    "HTTP_RET_CODE": 304,
+    "@timestamp": "2015-09-26T20:28:08.0Z",
+    "@version": 1,
+    <b>"type": "ntopng"</b>
+  }
 }
-'
-```
+</pre>
 
-ref: https://www.elastic.co/guide/en/elasticsearch/reference/current/mapping.html
+---------
 
-
---------
 ##### Q: How can I have ES recognize correct data types from ntopng?
 ###### A: Create a Template with the correct mapping for ntopng location fields, ie:
 ```
@@ -90,3 +107,29 @@ curl -XPUT localhost:9200/_template/ntopng_template -d '
 '
 ```
 ---------
+##### Q: IP Location coordinates are not recognized as "geo_point"
+###### A: Create a Template with the correct mapping for ntopng location fields, ie:
+```
+curl -XPUT localhost:9200/_template/ntopng_template -d '
+{
+    "template" : "ntopng-*",
+    "mappings" : {
+        "ntopng" : {
+                "dynamic_templates": [
+                { "ntopng_geopoint": { 
+                    "match": "*_IP_LOCATION",
+                    "mapping": {
+                      "type": "geo_point"
+                    }
+                }}
+             ]
+        }
+    }
+}
+'
+```
+
+ref: https://www.elastic.co/guide/en/elasticsearch/reference/current/mapping.html
+
+
+--------
