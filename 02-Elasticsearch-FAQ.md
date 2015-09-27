@@ -24,6 +24,12 @@ Usage:
 ###### A: Once started, ntopng will push ES flows that are expired or periodically send (every 5 mins) partial flows for long lasting flows.
 
 --------
+##### Q: I need to use Authentication and/or HTTPS to reach my ES Cluster
+###### A: ntopng natively supports both - use the optional parameters, ie:
+```
+ntopng -F 'es;ntopng;ntopng-%Y.%m.%d;https://elasticsearch:80/_bulk;http_user:password;'
+```
+--------
 ##### Q: IP Location coordinates are not recognized as "geo_point"
 ###### A: Create a Template with the correct mapping for ntopng location fields, ie:
 ```
