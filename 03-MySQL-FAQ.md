@@ -24,6 +24,8 @@ CREATE DATABASE IF NOT EXISTS ntopng;
 ##### Q: How can configure data retention / rotation?
 ###### A: You can specify the retention period in the preferences menu (UI)
 
+<p align="center"><img src="http://i.imgur.com/zPMfz2j.png"></p>
+
 --------
 ##### Q: How do I display Historical data from MySQL in ntopng?
 ###### A: You can by clicking on the graph icon inside the host view 
