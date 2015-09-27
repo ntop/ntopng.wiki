@@ -21,7 +21,7 @@ Usage:
 
 --------
 ##### Q: How often will ntopng push data to Elasticsearch?
-###### A: Once started, ntopng will push ES flows that are expired or periodically send (every 5 mins) partial flows for long lasting flows.
+###### A: Once started, ntopng will push ES flows that are expired or periodically send (every 5 mins) partial flows for long lasting flows. The @timestamp field will be derived by the host time settings.
 
 --------
 ##### Q: I need to use Authentication and/or HTTPS to reach my ES Cluster
@@ -31,7 +31,7 @@ ntopng -F 'es;ntopng;ntopng-%Y.%m.%d;https://elasticsearch:80/_bulk;http_user:pa
 ```
 --------
 ##### Q: How will ntopng data be indexed?
-###### A: ntopng will create indexes and types based on its configuration and send full flows to ES:
+###### A: ntopng will populate index and type fields based on its configuration:
 <pre>
 Example:
          es;<b>ntopng</b>;<b>ntopng-%Y.%m.%d</b>;http://localhost:9200/_bulk;
@@ -69,9 +69,11 @@ Example:
     <b>"type": "ntopng"</b>
   }
 }
+
+<i>Note: The content of each flow will vary depending on the protocol, sources, etc.</i>
+
 </pre>
 
-The content of each flow will vary depending on the protocol, sources, etc.
 ---------
 
 ##### Q: How can I have ES recognize correct data types from ntopng?
