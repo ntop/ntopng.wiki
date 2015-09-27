@@ -76,7 +76,7 @@ Example:
 
 ---------
 
-##### Q: How can I have ES recognize correct data types from ntopng?
+##### Q: How can I have ES/Kibana recognize correct data types from ntopng?
 ###### A: Create a Template with the correct mapping for ntopng location fields, ie:
 ```
 curl -XPUT localhost:9200/_template/ntopng_template -d '
