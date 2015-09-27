@@ -50,3 +50,13 @@ A sample INSERT follows for illustration. Note data in the JSON column is compre
 INSERT INTO `flowsv4_0` (VLAN_ID,L7_PROTO,IP_SRC_ADDR,L4_SRC_PORT,IP_DST_ADDR,L4_DST_PORT,PROTOCOL,BYTES,PACKETS,FIRST_SWITCHED,LAST_SWITCHED,INFO,JSON) VALUES ('0','5','3232235777','53','3232235799','13562','17','198','1','1443380163','1443380163','blog.ntop.org@46.101.157.119',COMPRESS('{ "8": "192.168.1.1", "7": 53, "12": "192.168.1.23", "11": 13562, "4": 17, "57590": 5, "57591": "DNS", "2": 1, "1": 198, "24": 0, "23": 0, "22": 1443380163, "21": 1443380163, "DNS_QUERY": "blog.ntop.org@46.101.157.119" }'))
 </pre>
 ---------
+--------
+##### Q: I get error "WARNING: Discarding -F mysql:... value out of range"
+###### A: You need are missing mysqlclient libraries - install them and recompile ntopng.
+<pre>
+Debian:
+apt-get install libmysqlclient-dev
+
+CentOS:
+yum install mysql-devel
+</pre>
