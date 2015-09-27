@@ -71,6 +71,7 @@ Example:
 }
 </pre>
 
+The content of each flow will vary depending on the protocol, sources, etc.
 ---------
 
 ##### Q: How can I have ES recognize correct data types from ntopng?
