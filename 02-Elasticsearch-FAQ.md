@@ -81,25 +81,45 @@ Example:
 ```
 curl -XPUT localhost:9200/_template/ntopng_template -d '
 {
-    "template" : "ntopng-*",
-    "mappings" : {
-        "ntopng" : {
-                "dynamic_templates": [
-		        { "ntopng_geopoint": { 
-		            "match": "*_IP_LOCATION",
-		            "mapping": {
-		              "type": "geo_point"
-		            }
-		        }},
-		        { "ntopng_ip": { 
-		            "match": "IPV4_*",
-		            "mapping": {
-		              "type": "ip"
-		            }
-		        }}
-     		 ]
-        }
+  "template" : "ntopng-*",
+  "settings" : {
+    "index.refresh_interval" : "5s"
+  },
+  "mappings" : {
+    "_default_" : {
+       "_all" : {"enabled" : true, "omit_norms" : true},
+       "dynamic_templates" : [ {
+             "string_fields" : {
+               "match" : "*",
+               "match_mapping_type" : "string",
+               "mapping" : {
+                 "type" : "string", "index" : "analyzed", "omit_norms" : true,
+                   "fields" : {
+                     "raw" : {"type": "string", "index" : "not_analyzed", "ignore_above" : 256}
+                   }
+               }
+             }
+       }, {
+             "geo_fields" : {
+               "match" : "*_IP_LOCATION",
+               "mapping": {
+                      "type": "geo_point"
+                }
+             }
+       }, {
+             "ip_fields" : {
+               "match" : "IPV4_*",
+               "match_mapping_type" : "string",
+               "mapping": {
+                      "type": "ip"
+                }
+             }
+       } ],
+       "properties" : {
+         "@version": { "type": "string", "index": "not_analyzed" }
+       }
     }
+  }
 }
 '
 ```
@@ -110,7 +130,7 @@ The above mapping should produce the following fields:
 
 ---------
 ##### Q: IP Location coordinates are not recognized as "geo_point"
-###### A: Create a Template with the correct mapping for ntopng location fields, ie:
+###### A: Make sure your template provides the correct mapping for ntopng location fields, ie:
 ```
 curl -XPUT localhost:9200/_template/ntopng_template -d '
 {
