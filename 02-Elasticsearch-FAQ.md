@@ -109,6 +109,11 @@ curl -XPUT localhost:9200/_template/ntopng_template -d '
 }
 '
 ```
+
+The above mapping should produce the following fields:
+
+<img src="http://i.imgur.com/LHhfN3c.png">
+
 ---------
 ##### Q: IP Location coordinates are not recognized as "geo_point"
 ###### A: Create a Template with the correct mapping for ntopng location fields, ie:
