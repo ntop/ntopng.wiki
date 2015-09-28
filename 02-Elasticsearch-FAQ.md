@@ -96,12 +96,6 @@ curl -XPUT localhost:9200/_template/ntopng_template -d '
 		            "mapping": {
 		              "type": "ip"
 		            }
-		        }},
-		        { "ntopng_bytes": { 
-		            "match": "*_BYTES",
-		            "mapping": {
-		              "type": "byte"
-		            }
 		        }}
      		 ]
         }
