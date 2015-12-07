@@ -18,4 +18,6 @@ Starting redis-server: redis-server.
 /etc/init.d/ntopng: line 68: [: too many arguments 
 /etc/init.d/ntopng: line 64: [: too many arguments 
 /etc/init.d/ntopng: line 68: [: too many arguments 
- * Unable to start ntopng               [fail]                                                                                                                  
+ * Unable to start ntopng               [fail]     
+
+ I really need your help. thank you beforehand!!!                                                                                                            
