@@ -13,7 +13,9 @@ You can instruct ntopng to save flow information to a MySQL Database. This enabl
 ###### A: To enable this feature you need to start ntopng with the -F flag:
 <pre>
 Example:
-   $ ntopng -F "mysql;localhost;ntopng;flows;root;"
+   $ ntopng -F "mysql;localhost;ntopng;flows;root;1234"
+Format:
+   $ ntopng -F "mysql;{host|socket};{dbname};{table name};{user};{pw}"
 </pre>
 
 Before executing, you should create a database (and optionally user /w rights):
