@@ -39,8 +39,8 @@ http://localhost:3000/lua/host_details.lua?ifname=0&host=192.168.1.92&page=histo
 ##### Q: How is the data structured in MySQL?
 ###### A: Flows are split between V4 and V6 tables: 
 <pre>
-flowsv4_0
-flowsv6_0
+flowsv4
+flowsv6
 </pre>
 ###### A: Columns are as follows:
 <pre>
