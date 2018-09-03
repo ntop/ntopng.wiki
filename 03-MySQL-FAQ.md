@@ -42,9 +42,10 @@ http://localhost:3000/lua/host_details.lua?ifname=0&host=192.168.1.92&page=histo
 flowsv4
 flowsv6
 </pre>
+--------
 ##### Q: How can i generate data sctructure for MySQL database?
 ###### A: You are  not need any manual creation (exept `CREATE DATABASE`). All tables will be created at ntopng startup. They are two tables (one for IPv4 and one for IPv6) partitioned in sub-tables.
-
+--------
 
 ##### Q: Which is the column structure in MySQL?
 ###### A: Columns are as follows:
