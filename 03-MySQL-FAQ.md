@@ -50,7 +50,7 @@ flowsv6
 ##### Q: Which is the column structure in MySQL?
 ###### A: Columns are as follows:
 <pre>
-| idx | VLAN_ID | L7_PROTO | IP_SRC_ADDR | L4_SRC_PORT | IP_DST_ADDR | L4_DST_PORT | PROTOCOL | IN_BYTES | | OUT_BYTES| PACKETS | FIRST_SWITCHED | LAST_SWITCHED | INFO | JSON    
+| idx | VLAN_ID | L7_PROTO | IP_SRC_ADDR | L4_SRC_PORT | IP_DST_ADDR | L4_DST_PORT | PROTOCOL | IN_BYTES | OUT_BYTES| PACKETS | FIRST_SWITCHED | LAST_SWITCHED | INFO | JSON    
 </pre>
 
 A sample INSERT follows for illustration. Note data in the JSON column is compressed:
